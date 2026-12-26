@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, Cambria, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: #0a0a0a;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #ffffff;
+  }
+}
+
+/* Subtle dot-grid paper texture matching minimalist editorial sketch aesthetic */
+.editorial-paper {
+  background-image: radial-gradient(rgba(10, 10, 10, 0.055) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Blinking serif cursor matching the reference hero */
+@keyframes cursor-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.typing-cursor {
+  display: inline-block;
+  width: 2.5px;
+  height: 0.92em;
+  background-color: #0a0a0a;
+  margin-left: 3px;
+  vertical-align: -0.08em;
+  animation: cursor-blink 0.95s step-end infinite;
+}
+
+/* Blend white-background ink illustrations cleanly into light surfaces */
+.sketch-blend {
+  mix-blend-mode: multiply;
+}
+
+/* Print styles for Download CV -> Save as PDF */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #cv-printable,
+  #cv-printable * {
+    visibility: visible;
+  }
+  #cv-printable {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #ffffff;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d4d4d8;
+  border-radius: 9999px;
+  border: 2px solid #ffffff;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #71717a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typing-cursor {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
