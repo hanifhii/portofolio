@@ -192,7 +192,7 @@ export function Hero({ language, onHireClick, onDownloadCvClick }: HeroProps) {
                     icon: Github,
                   },
                   {
-                    href: 'https://linkedin.com/',
+                    href: 'https://www.linkedin.com/in/muhammad-hanif-b83a3640a?utm_source=share_via&utm_content=profile&utm_medium=member_android',
                     label: 'LinkedIn',
                     icon: Linkedin,
                   },
